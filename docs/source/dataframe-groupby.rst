@@ -84,6 +84,12 @@ a shared hard drive.  In this case, we shuffle data by breaking input partitions
 into many pieces based on where they will end up and moving these pieces
 throughout the network.
 
+With a task-based shuffle (``"tasks"``), the scheduler coordinates the
+transfer of these pieces through the task graph. With a peer-to-peer
+shuffle (``"p2p"``), workers send pieces directly to one another without
+creating a task for each transfer. Peer-to-peer shuffling requires
+the distributed scheduler and PyArrow.
+
 Selecting methods
 `````````````````
 
@@ -115,7 +121,7 @@ or as a context manager:
 
 
 In addition, ``set_index`` also accepts a ``shuffle_method`` keyword argument that
-can be used to select either on-disk or task-based shuffling:
+can be used to select on-disk, task-based, or peer-to-peer shuffling:
 
 .. code-block:: python
 
